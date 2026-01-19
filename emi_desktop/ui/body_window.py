@@ -5,10 +5,26 @@ from PySide6.QtCore import Qt, QPoint
 from emi_desktop.ui.chat_window import ChatWindow
 from emi_desktop.adapter import EmiAdapter
 
+from emi_desktop.ui.emotion_map import map_ui_mood
+from PySide6.QtCore import QTimer
+
 
 class BodyWindow(QWidget):
     def __init__(self):
         super().__init__()
+
+        # Image initialization
+        self.sprites = {
+            "idle": "emi_desktop/assets/emi_idle.png",
+            "happy": "emi_desktop/assets/emi_happy.png",
+            "thinking": "emi_desktop/assets/emi_thinking.png",
+            "angry": "emi_desktop/assets/emi_angry.png",
+            "sad": "emi_desktop/assets/emi_crying.png",
+            "sleeping": "emi_desktop/assets/emi_sleeping.png",
+        }
+
+        self.current_mood = "idle"
+
 
         # Window flags: frameless, always on top
         self.setWindowFlags(
@@ -33,6 +49,33 @@ class BodyWindow(QWidget):
         self._mouse_press_pos = None
         self._mouse_move_pos = None
         self._dragging = False
+
+        # Polling timer for mood updates
+        self.mood_timer = QTimer(self)
+        self.mood_timer.timeout.connect(self.poll_emotion)
+        self.mood_timer.start(300)  # ms
+
+    # -----HELPRT FUNCTION ------
+    def update_sprite(self, mood: str):
+        if mood == self.current_mood:
+            return
+
+        path = self.sprites.get(mood)
+        if not path:
+            return
+
+        pixmap = QPixmap(path)
+        self.label.setPixmap(pixmap)
+        self.label.adjustSize()
+        self.resize(pixmap.width(), pixmap.height())
+
+        self.current_mood = mood
+    # ----polling function ----
+    def poll_emotion(self):
+        snapshot = self.adapter.get_last_snapshot()
+        mood = map_ui_mood(snapshot)
+        self.update_sprite(mood)
+
 
     # ---------------- Mouse Events ----------------
 
