@@ -38,9 +38,14 @@ const chart = new Chart(ctx, {
 });
 
 vizBtn.onclick = () => {
-  const visible = vizContainer.style.display === "block";
-  vizContainer.style.display = visible ? "none" : "block";
-  vizBtn.textContent = visible ? "Show Visualizer" : "Hide Visualizer";
+  const isHidden = vizPanel.hasAttribute("hidden");
+  if (isHidden) {
+    vizPanel.removeAttribute("hidden");
+    vizBtn.textContent = "Hide Visualizer";
+  } else {
+    vizPanel.setAttribute("hidden", "");
+    vizBtn.textContent = "Show Visualizer";
+  }
 };
 
 function mapUiMood(snapshot) {

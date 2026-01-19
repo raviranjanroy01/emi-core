@@ -1,28 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Emi</title>
-  <link rel="stylesheet" href="/static/style.css"/>
-</head>
 <body>
-  <div id="chat">
-    <div id="messages"></div>
-    <div id="input-bar">
-      <input id="input" placeholder="Type a message…" />
+  <div id="app">
+
+    <div id="top">
+      <img id="avatar" src="/static/assets/emi_idle.png" />
+      <button id="toggleViz">Visualizer</button>
+    </div>
+
+    <div id="viz-panel" hidden>
+      <canvas id="vizChart"></canvas>
+    </div>
+
+    <div id="chat-panel">
+      <div id="messages"></div>
+    </div>
+
+    <div id="input-panel">
+      <input id="input" placeholder="Type a message..." />
       <button id="send">Send</button>
     </div>
+
   </div>
-  <button id="toggleViz">Show Visualizer</button>
-<div id="viz-container" style="display:none;">
-  <canvas id="vizChart"></canvas>
-</div>
-  <div id="avatar-container">
-    <img id="avatar" src="/static/assets/emi_idle.png"/>
-  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="/static/app.js"></script>
 </body>
-</html>
-
