@@ -1,11 +1,15 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 from typing import Optional
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 # Import core via adapter-style usage only
 from app.runtime import EmiRuntime  # adjust if your runtime path differs
 
 app = FastAPI(title="Emi Web Bridge")
+
+app.mount("/static", StaticFiles(directory="emi_web/static"), name="static")
 
 # Single shared instance (intentional for evaluation)
 emi = EmiRuntime(model_name="emi-llama")
@@ -18,6 +22,10 @@ class ChatIn(BaseModel):
 class ChatOut(BaseModel):
     reply: Optional[str]
     snapshot: dict
+
+@app.get("/")
+def index():
+    return FileResponse("emi_web/static/index.html")
 
 
 @app.post("/chat", response_model=ChatOut)
