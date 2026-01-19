@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual env
+.venv/
+env/
+venv/
+
+# Logs & diagnostics
+*.log
+*.png
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local temprorary folders
+Garbage/
+logs/
+memory/
+models/
+test logs/
+vavt_test/
+visualizations/
