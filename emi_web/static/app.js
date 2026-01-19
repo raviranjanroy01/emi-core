@@ -1,6 +1,30 @@
 const input = document.getElementById("input");
 const send = document.getElementById("send");
 const messages = document.getElementById("messages");
+const avatar = document.getElementById("avatar");
+
+const moodToImage = {
+  idle: "/static/assets/emi_idle.png",
+  happy: "/static/assets/emi_happy.png",
+  thinking: "/static/assets/emi_thinking.png",
+  angry: "/static/assets/emi_angry.png",
+  sad: "/static/assets/emi_crying.png",
+  sleeping: "/static/assets/emi_sleeping.png"
+};
+
+function mapUiMood(snapshot) {
+  if (!snapshot) return "idle";
+
+  const mode = snapshot.response_mode;
+  const anger = snapshot.state?.anger_level ?? 0;
+
+  if (mode === "SILENT") return "sleeping";
+  if ((mode === "COLD" || mode === "REFUSAL") && anger >= 1) return "angry";
+  if (mode === "SHORT") return "thinking";
+  if (mode === "NORMAL" && anger === 0) return "idle";
+
+  return "idle";
+}
 
 function addMsg(text, cls) {
   const div = document.createElement("div");
@@ -23,10 +47,14 @@ async function sendMsg() {
     body: JSON.stringify({ text })
   });
 
-  const data = await res.json();
+  const data = await res.json();   // ✅ data defined HERE
+
   if (data.reply) {
     addMsg("Emi: " + data.reply, "emi");
   }
+
+  const mood = mapUiMood(data.snapshot);   // ✅ safe now
+  avatar.src = moodToImage[mood];
 }
 
 send.onclick = sendMsg;
