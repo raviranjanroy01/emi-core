@@ -62,3 +62,21 @@ body {
   width: 120px;
   height: auto;
 }
+
+#toggleViz {
+  margin: 8px auto;
+  display: block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  background: #444;
+  color: white;
+}
+
+#viz-container {
+  padding: 10px;
+}
+
+canvas {
+  background: #111;
+}

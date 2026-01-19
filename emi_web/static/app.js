@@ -12,6 +12,37 @@ const moodToImage = {
   sleeping: "/static/assets/emi_sleeping.png"
 };
 
+const vizBtn = document.getElementById("toggleViz");
+const vizContainer = document.getElementById("viz-container");
+const ctx = document.getElementById("vizChart").getContext("2d");
+
+let step = 0;
+
+const chart = new Chart(ctx, {
+  type: "line",
+  data: {
+    labels: [],
+    datasets: [
+      { label: "Valence", data: [], borderColor: "red" },
+      { label: "Arousal", data: [], borderColor: "orange" },
+      { label: "Vulnerability", data: [], borderColor: "blue" },
+      { label: "Tension", data: [], borderColor: "purple" }
+    ]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      y: { min: -1, max: 1 }
+    }
+  }
+});
+
+vizBtn.onclick = () => {
+  const visible = vizContainer.style.display === "block";
+  vizContainer.style.display = visible ? "none" : "block";
+  vizBtn.textContent = visible ? "Show Visualizer" : "Hide Visualizer";
+};
+
 function mapUiMood(snapshot) {
   if (!snapshot) return "idle";
 
@@ -55,6 +86,17 @@ async function sendMsg() {
 
   const mood = mapUiMood(data.snapshot);   // ✅ safe now
   avatar.src = moodToImage[mood];
+
+  const state = data.snapshot.state;
+
+  chart.data.labels.push(step++);
+  chart.data.datasets[0].data.push(state.valence);
+  chart.data.datasets[1].data.push(state.arousal);
+  chart.data.datasets[2].data.push(state.vulnerability);
+  chart.data.datasets[3].data.push(state.tension);
+
+  chart.update();
+
 }
 
 send.onclick = sendMsg;
