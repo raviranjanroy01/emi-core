@@ -1,8 +1,9 @@
-# emi-desktop/ui/body_window.py
-
 from PySide6.QtWidgets import QLabel, QWidget
 from PySide6.QtGui import QPixmap
 from PySide6.QtCore import Qt, QPoint
+
+from emi_desktop.ui.chat_window import ChatWindow
+from emi_desktop.adapter import EmiAdapter
 
 
 class BodyWindow(QWidget):
@@ -16,6 +17,9 @@ class BodyWindow(QWidget):
         )
 
         self.setAttribute(Qt.WA_TranslucentBackground)
+
+        self.adapter = EmiAdapter()
+        self.chat_window = None
 
         # Avatar image
         self.label = QLabel(self)
@@ -61,5 +65,18 @@ class BodyWindow(QWidget):
     # ---------------- Click Action ----------------
 
     def on_avatar_clicked(self):
-        # Placeholder for next phase (chat callout)
-        print("Avatar clicked")
+        if self.chat_window and self.chat_window.isVisible():
+            self.chat_window.close()
+            self.chat_window = None
+            return
+
+        self.chat_window = ChatWindow(self.adapter)
+
+        # Position chat window near avatar
+        geo = self.geometry()
+        self.chat_window.move(
+            geo.x() + geo.width() + 10,
+            geo.y()
+        )
+
+        self.chat_window.show()
