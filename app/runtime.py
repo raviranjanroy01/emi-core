@@ -1,7 +1,9 @@
 from core.state import EmotionalState
 from core.engine import EmotionalEngine
+from dialogue.prompt_builder import PromptBuilder
 from dialogue.response_policy import ResponsePolicy
-
+from dialogue.generator import DialogueGenerator
+from dialogue.output_filter import OutputFilter
 from perception.extractor import SignalExtractor
 from perception.rules import apply_signal_rules
 
@@ -22,6 +24,12 @@ class EmiRuntime:
 
         # ---- for response mode ----
         self.response_policy = ResponsePolicy()
+
+        # ---- dialogue components ----
+        self.prompt_builder = PromptBuilder()
+        self.response_policy = ResponsePolicy()
+        self.dialogue_generator = DialogueGenerator(model_name)
+        self.output_filter = OutputFilter()
 
         # ---- visualizer ----
         self.observers = []
@@ -50,6 +58,15 @@ class EmiRuntime:
         # 5. Decides response mode
         response_mode = self.response_policy.decide(self.state)
 
+        # Build prompt constraints
+        system_prompt = self.prompt_builder.build(self.state, response_mode)
+
+        # Generate raw dialogue (may be empty)
+        raw_reply = self.dialogue_generator.generate(system_prompt, user_text)
+
+        # Apply output filter
+        final_reply = self.output_filter.apply(raw_reply, response_mode)
+
         snapshot = {
             "step": self.step,
             "signals": {
@@ -71,7 +88,10 @@ class EmiRuntime:
             obs.on_step(snapshot)
 
         self.step += 1
-        return snapshot
+        return {
+            "reply": final_reply,
+            "snapshot": snapshot
+        }
 
 
     def _state_snapshot(self):
