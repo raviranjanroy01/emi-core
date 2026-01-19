@@ -35,7 +35,9 @@ class BodyWindow(QWidget):
         self.setAttribute(Qt.WA_TranslucentBackground)
 
         self.adapter = EmiAdapter()
-        self.chat_window = None
+        self.chat_window = ChatWindow(self.adapter)
+        self.chat_window.hide()
+
 
         # Avatar image
         self.label = QLabel(self)
@@ -44,6 +46,7 @@ class BodyWindow(QWidget):
         self.label.adjustSize()
 
         self.resize(pixmap.width(), pixmap.height())
+
 
         # Drag / click tracking
         self._mouse_press_pos = None
@@ -75,11 +78,26 @@ class BodyWindow(QWidget):
         snapshot = self.adapter.get_last_snapshot()
         mood = map_ui_mood(snapshot)
         self.update_sprite(mood)
+    # anchoring helper
+    def position_chat(self):
+        geo = self.geometry()
+        self.chat_window.move(
+            geo.x() + geo.width() + 10,
+            geo.y()
+        )
+    # Override move event
+    def moveEvent(self, event):
+        if self.chat_window.isVisible():
+            self.position_chat()
+        super().moveEvent(event)
 
 
     # ---------------- Mouse Events ----------------
-
     def mousePressEvent(self, event):
+        if event.button() == Qt.RightButton:
+            self.close()
+            return
+
         if event.button() == Qt.LeftButton:
             self._mouse_press_pos = event.globalPosition().toPoint()
             self._mouse_move_pos = self.pos()
@@ -108,18 +126,14 @@ class BodyWindow(QWidget):
     # ---------------- Click Action ----------------
 
     def on_avatar_clicked(self):
-        if self.chat_window and self.chat_window.isVisible():
-            self.chat_window.close()
-            self.chat_window = None
-            return
+        if self.chat_window.isVisible():
+            self.chat_window.hide()
+        else:
+            self.position_chat()
+            self.chat_window.show()
+    
+    # exit handling
+    def keyPressEvent(self, event):
+        if event.key() == Qt.Key_Escape:
+            self.close()
 
-        self.chat_window = ChatWindow(self.adapter)
-
-        # Position chat window near avatar
-        geo = self.geometry()
-        self.chat_window.move(
-            geo.x() + geo.width() + 10,
-            geo.y()
-        )
-
-        self.chat_window.show()

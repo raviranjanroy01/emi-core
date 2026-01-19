@@ -32,6 +32,24 @@ class ChatWindow(QWidget):
         layout.addWidget(self.output)
         layout.addWidget(self.input)
 
+        self.setStyleSheet("""
+        QWidget {
+            background-color: #1e1e1e;
+            color: #dddddd;
+            border-radius: 16px;
+        }
+        QTextEdit {
+            background-color: #252525;
+            border: none;
+            padding: 6px;
+        }
+        QLineEdit {
+            background-color: #2e2e2e;
+            border: none;
+            padding: 6px;
+        }
+    """)
+
         self.input.returnPressed.connect(self.on_send)
 
     def on_send(self):
