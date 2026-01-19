@@ -1,0 +1,34 @@
+from fastapi import FastAPI
+from pydantic import BaseModel
+from typing import Optional
+
+# Import core via adapter-style usage only
+from app.runtime import EmiRuntime  # adjust if your runtime path differs
+
+app = FastAPI(title="Emi Web Bridge")
+
+# Single shared instance (intentional for evaluation)
+emi = EmiRuntime(model_name="emi-llama")
+
+
+class ChatIn(BaseModel):
+    text: str
+
+
+class ChatOut(BaseModel):
+    reply: Optional[str]
+    snapshot: dict
+
+
+@app.post("/chat", response_model=ChatOut)
+def chat(payload: ChatIn):
+    result = emi.process_input(payload.text)
+    return {
+        "reply": result.get("reply"),
+        "snapshot": result.get("snapshot"),
+    }
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
