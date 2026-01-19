@@ -51,3 +51,14 @@ body {
   background: #3b82f6;
   color: white;
 }
+
+#avatar-container {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+}
+
+#avatar {
+  width: 120px;
+  height: auto;
+}

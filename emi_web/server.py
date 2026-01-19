@@ -13,6 +13,7 @@ app.mount("/static", StaticFiles(directory="emi_web/static"), name="static")
 
 # Single shared instance (intentional for evaluation)
 emi = EmiRuntime(model_name="emi-llama")
+latest_snapshot = None
 
 
 class ChatIn(BaseModel):
@@ -30,10 +31,12 @@ def index():
 
 @app.post("/chat", response_model=ChatOut)
 def chat(payload: ChatIn):
+    global latest_snapshot
     result = emi.process_input(payload.text)
+    latest_snapshot = result.get("snapshot")
     return {
         "reply": result.get("reply"),
-        "snapshot": result.get("snapshot"),
+        "snapshot": latest_snapshot,
     }
 
 
