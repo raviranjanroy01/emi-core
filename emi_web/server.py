@@ -31,6 +31,7 @@ def index():
 
 @app.post("/chat", response_model=ChatOut)
 def chat(payload: ChatIn):
+    print("CHAT INPUT:", payload.text)
     global latest_snapshot
     result = emi.process_input(payload.text)
     latest_snapshot = result.get("snapshot")
@@ -38,7 +39,6 @@ def chat(payload: ChatIn):
         "reply": result.get("reply"),
         "snapshot": latest_snapshot,
     }
-
 
 @app.get("/health")
 def health():
