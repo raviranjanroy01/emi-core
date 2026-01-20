@@ -18,6 +18,30 @@ const moodToImage = {
   sleeping: "/static/assets/emi_sleeping.png"
 };
 
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", () => {
+    const vh = window.innerHeight;
+    const vvHeight = window.visualViewport.height;
+    const keyboardHeight = vh - vvHeight;
+    
+    // 1. Position the textbox exactly on top of the keyboard
+    inputPanel.style.bottom = keyboardHeight > 0 ? `${keyboardHeight}px` : "0px";
+
+    // 2. Calculate TOTAL OFFSET: Keyboard + the actual height of the input bar
+    // This ensures the chat 'ends' exactly where the textbox begins
+    const totalBottomArea = keyboardHeight + inputPanel.offsetHeight;
+
+    // 3. Update the CSS variable to push the chat panel up
+    document.documentElement.style.setProperty(
+      "--total-bottom-offset", 
+      `${totalBottomArea}px`
+    );
+
+    // 4. Force scroll to the latest message
+    scrollToBottom();
+  });
+}
+
 /* EMOTION GRAPH */
 let step = 0;
 const chart = new Chart(ctx, {
@@ -68,19 +92,26 @@ function mapUiMood(snapshot) {
   return "idle";
 }
 
+function scrollToBottom() {
+  const anchor = document.getElementById("scroll-anchor");
+  if (!anchor) return;
+
+  // Use a slight timeout to ensure Android has finished the keyboard slide-up
+  setTimeout(() => {
+    anchor.scrollIntoView({ block: "end", behavior: "smooth" });
+  }, 50);
+}
+
 /* CHAT UI */
 function addMsg(text, cls) {
-  const atBottom =
-    messages.scrollHeight - messages.scrollTop - messages.clientHeight < 40;
-
   const div = document.createElement("div");
   div.className = `msg ${cls}`;
   div.textContent = text;
-  messages.appendChild(div);
 
-  if (atBottom) {
-    messages.scrollTop = messages.scrollHeight;
-  }
+  const anchor = document.getElementById("scroll-anchor");
+  messages.insertBefore(div, anchor);
+
+  scrollToBottom();
 }
 
 function setThinking(thinking) {
@@ -170,6 +201,9 @@ async function sendMsg() {
   } finally {
     setThinking(false);
     input.value = "";
+    if (document.activeElement !== input) {
+      input.focus();
+    }
   }
 }
 
