@@ -7,6 +7,7 @@ const vizBtn = document.getElementById("toggleViz");
 const vizPanel = document.getElementById("viz-panel");
 const ctx = document.getElementById("vizChart").getContext("2d");
 
+
 /* AVATAR MAP (unchanged logic, cleaner naming) */
 const moodToImage = {
   idle: "/static/assets/emi_idle.png",
@@ -126,7 +127,6 @@ async function sendMsg() {
   if (!text) return;
 
   addMsg(text, "user");
-  input.value = "";
   setThinking(true);
 
   try {
@@ -169,9 +169,7 @@ async function sendMsg() {
     addMsg("⚠️ Emi is not reachable right now.", "emi");
   } finally {
     setThinking(false);
-    if (document.activeElement !== input) {
-      input.focus();
-    }
+    input.value = "";
   }
 }
 
@@ -182,4 +180,8 @@ input.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !input.disabled) {
     sendMsg();
   }
+});
+
+window.addEventListener("load", () => {
+  input.focus();
 });
