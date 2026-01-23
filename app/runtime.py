@@ -27,13 +27,15 @@ class EmiRuntime:
 
         # ---- dialogue components ----
         self.prompt_builder = PromptBuilder()
-        self.response_policy = ResponsePolicy()
+        #self.response_policy = ResponsePolicy()
         self.dialogue_generator = DialogueGenerator(model_name)
         self.output_filter = OutputFilter()
 
         # ---- visualizer ----
         self.observers = []
         self.step = 0
+
+        self.last_user_relation = None
 
     def attach_observer(self, observer):
         self.observers.append(observer)
@@ -56,7 +58,7 @@ class EmiRuntime:
         self.engine.update(self.state, signals)
 
         # 5. Decides response mode
-        response_mode = self.response_policy.decide(self.state)
+        response_mode = self.response_policy.decide(self.state, signals, self.last_user_relation)
 
         # Build prompt constraints
         system_prompt = self.prompt_builder.build(self.state, response_mode)
@@ -86,6 +88,12 @@ class EmiRuntime:
 
         for obs in self.observers:
             obs.on_step(snapshot)
+
+        # Update short-term interaction context
+        if signals.relation == "apologetic":
+            self.last_user_relation = "apologetic"
+        else:
+            self.last_user_relation = signals.relation
 
         self.step += 1
         return {

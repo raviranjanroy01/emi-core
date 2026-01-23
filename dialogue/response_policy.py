@@ -13,17 +13,23 @@ class ResponsePolicy:
         self.calm_steps = 0
         self.refusal_used = False
 
-    def decide(self, state):
+    def decide(self, state, signals, last_user_relation):
         anger = state.anger_level
         tension = state.tension
 
         # ------ Esclation (fast) -----
         if anger >= 3:
-            if self.refusal_used:
-                mode = "SILENT"
-            else:
+            mode = "SILENT"
+
+            # Neutral poking AFTER hostility → cold defense
+            if signals.relation == "neutral" and last_user_relation == "hostile":
+                mode = "COLD"
+
+            # One-time refusal on direct hostility
+            if signals.relation == "hostile" and not self.refusal_used:
                 self.refusal_used = True
                 mode = "REFUSAL"
+
         elif anger == 2:
             mode ="COLD"
         
@@ -32,7 +38,7 @@ class ResponsePolicy:
 
         else:
             mode = "NORMAL"
-
+    
         # ----- De-esclation (slow, gated) -----
 
         if mode == "NORMAL":
