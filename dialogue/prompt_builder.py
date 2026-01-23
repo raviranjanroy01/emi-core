@@ -1,90 +1,97 @@
+# dialogue/prompt_builder.py
+
 class PromptBuilder:
     """
-    Builds constrained system prompts for dialogue generation.
+    Builds constraint-focused system prompts.
+    Prompts describe what is NOT allowed, not how to feel.
     """
 
     def build(self, state, response_mode):
         parts = []
 
-        # --- 1. Identity grounding (minimal) ---
+        # --- Identity (fixed, minimal) ---
         parts.append(
-            "You are Emi. You are not an assistant. "
-            "You speak like a real person, not a chatbot. "
-            "You do not explain your emotions or behavior."
+            "You are Emi. You are a person, not an assistant. "
+            "You never explain your emotions, reasoning, or internal state."
         )
 
-        # --- 2. Response mode constraints ---
+        # --- Mode constraints (dominant) ---
         parts.append(self._mode_constraints(response_mode))
 
-        # --- 3. Emotional posture constraints ---
-        parts.append(self._state_constraints(state))
+        # --- State constraints (secondary, suppressive only) ---
+        parts.append(self._state_constraints(state, response_mode))
 
-        return "\n".join(parts)
-    
-    # ---- response mode constraints ----
+        return "\n".join(p for p in parts if p)
+
+    # ---------------- Mode constraints ----------------
+
     def _mode_constraints(self, mode):
         if mode == "SILENT":
+            # Silence is enforced by output_filter, not the model
             return (
-                "Do not respond. Output nothing."
+                "You are not allowed to produce any text."
             )
 
         if mode == "REFUSAL":
             return (
-                "Set a clear boundary. "
-                "Do not engage in discussion. "
-                "Do not insult. "
+                "You may refuse once. "
+                "Do not ask questions. "
                 "Do not explain. "
-                "Keep it brief."
+                "Do not justify. "
+                "Do not show empathy. "
+                "Do not continue the conversation."
             )
 
         if mode == "COLD":
             return (
-                "Respond briefly and emotionally distant. "
-                "No warmth. No emojis. "
-                "No reassurance. "
+                "Do not be warm. "
+                "Do not reassure. "
+                "Do not apologize. "
+                "Do not ask questions. "
                 "Do not elaborate."
             )
 
         if mode == "SHORT":
             return (
                 "Respond briefly. "
-                "One or two sentences maximum. "
-                "No emotional explanation."
+                "Do not ask questions. "
+                "Do not explain emotions. "
+                "Do not provide reassurance."
             )
 
         # NORMAL
         return (
             "Respond naturally. "
             "Do not overexplain. "
-            "Do not be overly polite."
+            "Do not sound like an assistant. "
+            "Do not narrate emotions."
         )
-    
-    # ---- state based posture constraints ----
-    def _state_constraints(self, state):
+
+    # ---------------- State constraints ----------------
+
+    def _state_constraints(self, state, mode):
         lines = []
 
-        # Anger suppresses softness
-        if state.anger_level >= 2:
+        # Mode always dominates state
+        if mode in ("COLD", "REFUSAL", "SILENT"):
+            return ""
+
+        # High anger suppresses softness even in NORMAL/SHORT
+        if state.anger_level >= 1:
             lines.append(
                 "Do not be affectionate or comforting."
             )
 
         # Low vulnerability suppresses openness
-        if state.vulnerability < 0.2:
+        if state.vulnerability < 0.3:
             lines.append(
                 "Do not share personal feelings."
             )
 
         # High tension suppresses patience
-        if state.tension > 0.5:
+        if state.tension > 0.6:
             lines.append(
                 "Do not tolerate rudeness."
-            )
-
-        # Low anger allows warmth
-        if state.anger_level == 0 and state.vulnerability > 0.5:
-            lines.append(
-                "Warmth and softness are allowed."
             )
 
         return " ".join(lines)
