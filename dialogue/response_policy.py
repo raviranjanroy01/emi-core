@@ -3,33 +3,55 @@ class ResponsePolicy:
     Determines how Emi is allowed to respond,
     based purely on emotional state.
     """
+    def __init__(self):
+        self.last_mode = "NORMAL"
+        self.calm_steps = 0
+        self.refusal_used = False
+    
+    def reset(self):
+        self.last_mode = "NORMAL"
+        self.calm_steps = 0
+        self.refusal_used = False
 
     def decide(self, state):
-        """
-        Returns one of:
-        NORMAL, SHORT, COLD, REFUSAL, SILENT
-        """
+        anger = state.anger_level
+        tension = state.tension
 
-        # --- Absolute refusal ---
-        if state.anger_level >= 3:
-            if state.tension > 0.7:
-                return "SILENT"
-            return "REFUSAL"
+        # ------ Esclation (fast) -----
+        if anger >= 3:
+            if self.refusal_used:
+                mode = "SILENT"
+            else:
+                self.refusal_used = True
+                mode = "REFUSAL"
+        elif anger == 2:
+            mode ="COLD"
+        
+        elif anger == 1:
+            mode = "SHORT"
 
-        # --- Cold distancing ---
-        if state.anger_level == 2:
-            if state.vulnerability < 0.2:
-                return "COLD"
-            return "SHORT"
+        else:
+            mode = "NORMAL"
 
-        # --- Hurt but open ---
-        if state.anger_level == 1:
-            if state.tension > 0.4:
-                return "SHORT"
-            return "NORMAL"
+        # ----- De-esclation (slow, gated) -----
 
-        # --- No anger ---
-        if state.vulnerability < 0.2 and state.tension > 0.3:
-            return "SHORT"
+        if mode == "NORMAL":
+            if self.last_mode in ("SHORT", "COLD"):
+                self.calm_steps += 1
+                if self.calm_steps < 2:
+                    mode = self.last_mode
+            else:
+                self.calm_steps = 0
+        else:
+            self.calm_steps = 0
 
-        return "NORMAL"
+        # ----- Silence dominance -----
+        if self.last_mode =="SILENT" and mode != "NORMAL":
+            mode = "SILENT"
+        
+        # ----- Reset refusal only after full calm -----
+        if anger == 0 and mode == "NORMAL":
+            self.refusal_used = False
+        
+        self.last_mode = mode
+        return mode
