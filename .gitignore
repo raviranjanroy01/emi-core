@@ -1,27 +1,28 @@
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
 *.pyo
 *.pyd
 
-# Virtual env
+# Virtual environments
 .venv/
-env/
 venv/
-
-# Logs & diagnostics
-*.log
-*.png
+ENV/
 
 # OS
 .DS_Store
 Thumbs.db
 
-# Local temprorary folders
-Garbage/
-logs/
-memory/
-models/
-test logs/
-vavt_test/
-visualizations/
+# IDE
+.vscode/
+.idea/
+
+# Logs / temp
+*.log
+*.tmp
+
+# Matplotlib cache
+.matplotlib/
+
+# Ollama / local model artifacts (important)
+ollama/

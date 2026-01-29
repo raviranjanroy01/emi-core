@@ -1,0 +1,134 @@
+BEFORE MERGING (MANDATORY CHECK)
+git status
+
+
+You MUST see:
+
+On branch <your-branch>
+nothing to commit, working tree clean
+
+
+If not clean → STOP.
+
+🔁 MERGE CURRENT BRANCH INTO main
+1️⃣ Switch to main
+git checkout main
+
+2️⃣ Pull latest main (safe habit)
+git pull origin main
+
+3️⃣ Merge your feature / sidequest branch
+git merge <branch-name>
+
+
+📌 Example:
+
+git merge sidequest/desktop-gui
+
+
+If there’s a conflict → resolve, then:
+
+git add .
+git commit
+
+🏷️ TAG THE MILESTONE (VERY IMPORTANT)
+
+Use semantic, descriptive tags.
+
+git tag -a <tag-name> -m "<short message>"
+
+
+📌 Example:
+
+git tag -a v0.3-desktop-gui -m "Desktop GUI with avatar, callout chat, emotion mirroring"
+
+
+Push tags:
+
+git push origin main
+git push origin --tags
+
+🌱 CREATE A NEW BRANCH FOR NEXT WORK
+
+Always branch from main.
+
+git checkout -b <new-branch-name>
+
+
+📌 Example:
+
+git checkout -b sidequest/web-gui
+
+
+Verify:
+
+git status
+
+
+You should see:
+
+On branch sidequest/web-gui
+
+💾 DURING WORK (SAVE PROGRESS)
+git add .
+git commit -m "<clear message>"
+
+
+📌 Example:
+
+git commit -m "Add FastAPI bridge skeleton for web GUI"
+
+
+Commit often. Small commits > big commits.
+
+🧹 ABANDON A BROKEN BRANCH (SAFE RESET)
+
+If a branch goes bad and you want to restart:
+
+git checkout main
+git branch -D <branch-name>
+
+
+📌 Example:
+
+git branch -D sidequest/web-gui
+
+
+Then recreate it cleanly.
+
+🔙 EMERGENCY ROLLBACK (LIFE SAVER)
+
+List tags:
+
+git tag
+
+
+Reset to a known good version:
+
+git checkout <tag-name>
+
+
+📌 Example:
+
+git checkout v0.3-desktop-gui
+
+
+(You’ll be in detached HEAD — that’s fine for inspection.)
+
+🧠 NAMING CONVENTIONS (DON’T SKIP)
+Branches
+sidequest/<name>
+feature/<name>
+hotfix/<name>
+
+Tags
+v0.x-<description>
+
+
+Examples:
+
+v0.1-core-stable
+
+v0.2-dialogue-integrated
+
+v0.3-desktop-gui

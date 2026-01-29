@@ -55,7 +55,7 @@ class EmiRuntime:
         self.engine.update(self.state, signals)
 
         # 4. Return state snapshot (for visualization / dialogue)
-        self.engine.update(self.state, signals)
+        #self.engine.update(self.state, signals)
 
         # 5. Decides response mode
         response_mode = self.response_policy.decide(self.state, signals, self.last_user_relation)
