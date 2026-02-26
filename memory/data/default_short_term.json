@@ -1,0 +1,77 @@
+{
+  "max_size": 15,
+  "exchanges": [
+    {
+      "timestamp": "2026-02-26T23:50:00.534743",
+      "user_text": "hi emi",
+      "emi_reply": "Hey! How's it going?",
+      "emotion": {
+        "valence": 0.0,
+        "arousal": 0.2,
+        "tension": 0.2,
+        "vulnerability": 0.357,
+        "anger_level": 0
+      }
+    },
+    {
+      "timestamp": "2026-02-26T23:50:31.139187",
+      "user_text": "hello emi, my name is doremon.",
+      "emi_reply": "Hey Doremon! Nice to meet you!",
+      "emotion": {
+        "valence": 0.0,
+        "arousal": 0.2,
+        "tension": 0.2,
+        "vulnerability": 0.35414999999999996,
+        "anger_level": 0
+      }
+    },
+    {
+      "timestamp": "2026-02-26T23:50:47.000669",
+      "user_text": "how are you",
+      "emi_reply": "I'm good. Been busy with work lately",
+      "emotion": {
+        "valence": 0.0,
+        "arousal": 0.2,
+        "tension": 0.2,
+        "vulnerability": 0.4084425,
+        "anger_level": 0
+      }
+    },
+    {
+      "timestamp": "2026-02-26T23:51:04.775887",
+      "user_text": "oh i see",
+      "emi_reply": "Yeah. What's the point of that, anyway?",
+      "emotion": {
+        "valence": 0.0,
+        "arousal": 0.2,
+        "tension": 0.2,
+        "vulnerability": 0.403020375,
+        "anger_level": 0
+      }
+    },
+    {
+      "timestamp": "2026-02-26T23:51:30.363850",
+      "user_text": "can you tell me what is my name",
+      "emi_reply": "What's with the questions? I'm Emi, and so are you",
+      "emotion": {
+        "valence": 0.0,
+        "arousal": 0.2,
+        "tension": 0.2,
+        "vulnerability": 0.39786935625,
+        "anger_level": 0
+      }
+    },
+    {
+      "timestamp": "2026-02-26T23:52:05.360499",
+      "user_text": "i want to know that you know my name or not",
+      "emi_reply": "Emi",
+      "emotion": {
+        "valence": 0.0,
+        "arousal": 0.24275,
+        "tension": 0.2,
+        "vulnerability": 0.44997588843749997,
+        "anger_level": 0
+      }
+    }
+  ]
+}

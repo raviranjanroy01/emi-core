@@ -1,0 +1,22 @@
+{
+  "user_id": "default",
+  "user_name": "doremon.",
+  "created_at": "2026-02-26T23:49:47.293501",
+  "interaction_count": 6,
+  "topics_mentioned": {},
+  "mood_history": [
+    {
+      "timestamp": "2026-02-26T23:50:00.534743",
+      "mood": "affectionate"
+    },
+    {
+      "timestamp": "2026-02-26T23:50:47.000669",
+      "mood": "affectionate"
+    },
+    {
+      "timestamp": "2026-02-26T23:52:05.360499",
+      "mood": "affectionate"
+    }
+  ],
+  "preferences": {}
+}
