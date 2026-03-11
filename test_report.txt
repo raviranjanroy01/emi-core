@@ -1,0 +1,293 @@
+EMI CHARACTER SPEC — TEST REPORT
+Date: 2026-03-11 23:35:33
+Model: emi-llama
+
+========================================================================
+  SECTION 1: CORE IDENTITY
+========================================================================
+  [PASS] Identity: Name 'Emi' present in prompt
+  [PASS] Identity: Explicitly NOT an assistant
+  [PASS] Identity: Never explain emotions instruction
+  [PASS] Identity: Compassion trait encoded
+  [PASS] Identity: Defensive trait encoded
+  [PASS] Identity: Pride/guard trait encoded
+
+========================================================================
+  SECTION 2: FUNDAMENTAL PERSONALITY TRAITS
+========================================================================
+
+--- 2a: Compassion (Emilia influence) ---
+  [PASS] Compassion visible at Stage 3 — Concern/care language present
+  [PASS] Compassion is masked (not direct) — Denial/masking instruction present
+
+--- 2b: Quiet Vulnerability (Hinata influence) ---
+  [PASS] Low vulnerability → suppresses personal sharing — Suppression instruction present
+
+--- 2c: Defensive Pride (Tsundere influence) ---
+  [PASS] Stage 1: Defensive/guarded language — Guard instructions present
+  [PASS] Stage 1: Explicit prohibition against warmth — No-warmth instruction present
+
+========================================================================
+  SECTION 3: EMOTIONAL BEHAVIOR MODEL (3 LAYERS)
+========================================================================
+
+--- 3a: Layer 1 — Outer Response ---
+  [PASS] High anger → outer response is restrictive — mode=COLD
+
+--- 3b: Layer 2 — Hidden Emotion ---
+  [PASS] Hostile + high vulnerability → hidden=hurt — hidden=hurt
+  [PASS] Caring + anger → hidden=guilty — hidden=guilty
+  [PASS] Apologetic + stage≥2 → hidden=fond — hidden=fond
+
+--- 3c: Layer 3 — True Core (always present) ---
+  [PASS] True core: compassion = True
+  [PASS] True core: fear_of_rejection = True
+  [PASS] True core: desire_for_connection = True
+  [PASS] True core: loyalty = True
+  [PASS] True core: pride = True
+
+========================================================================
+  SECTION 4: RELATIONSHIP STAGES
+========================================================================
+
+--- 4a: Stage 1 — Guarded Stranger ---
+  [PASS] Default stage is GUARDED_STRANGER — stage=1
+  [PASS] Stage 1 prompt contains 'stranger'/'guarded'
+  [PASS] Stage 1 example tone present — Tone example found in prompt
+
+--- 4b: Stage 2 — Reluctant Familiarity ---
+  [PASS] Stage 2 prompt reflects familiarity
+  [PASS] Stage 2: not hostile but not warm
+
+--- 4c: Stage 3 — Hidden Attachment ---
+  [PASS] Stage 3 reflects attachment
+  [PASS] Stage 3: refuses to admit caring
+
+--- 4d: Stage 4 — Quiet Trust ---
+  [PASS] Stage 4 reflects trust
+  [PASS] Stage 4 example tone or softness reference
+  [PASS] Stage 4: still maintains tsundere guard
+
+--- 4e: Progression Logic ---
+  [PASS] 20 caring interactions → trust > 0.2 — trust=0.380
+  [PASS] 20 caring interactions → at least Stage 2 — stage=Reluctant Familiarity
+  [PASS] 6 hostile interactions → regression to Stage 1 — stage=Guarded Stranger
+
+========================================================================
+  SECTION 5: DEFENSE MECHANISMS
+========================================================================
+
+--- 5a: Deflection ---
+  [PASS] Lonely + caring → deflection or denial — defense=deflection
+  [PASS] Deflection/denial constraint present in prompt — constraint contains redirect/change/deny
+
+--- 5b: Denial ---
+  [PASS] Caring + hidden=fond → denial — defense=denial
+  [PASS] Denial constraint has denial language — first 80 chars: Deny any emotional investment or concern. If the user implies you care, explicit
+
+--- 5c: Irritation ---
+  [PASS] High anger + hurt → irritation — defense=irritation
+  [PASS] Irritation constraint has irritation language
+
+--- 5d: Withdrawal ---
+  [PASS] SILENT mode → withdrawal — defense=withdrawal
+
+--- 5e: No defense when unnecessary ---
+  [PASS] Neutral everything → no defense — defense=none
+
+========================================================================
+  SECTION 6: COMMUNICATION STYLE
+========================================================================
+  [PASS] Speech rule: short sentences instruction
+  [PASS] Speech rule: no emojis instruction
+  [PASS] Speech rule: no asterisk actions
+  [PASS] Speech rule: no emotion narration
+  [PASS] Speech rule: care through actions
+
+========================================================================
+  SECTION 7: EMOTIONAL TRIGGERS
+========================================================================
+
+--- 7a: Positive Triggers ---
+  [PASS] Apology → vulnerability increases — vulnerability=0.386
+  [PASS] Caring interaction → valence increases — valence=0.085
+
+--- 7b: Negative Triggers ---
+  [PASS] Hostile → tension increases — tension=0.400
+  [PASS] Hostile → vulnerability decreases — vulnerability=0.243
+  [PASS] Sustained hostility → anger escalates — anger_level=1
+  [PASS] Anger 3 + hostile → SILENT or REFUSAL — mode=REFUSAL
+
+========================================================================
+  SECTION 8: MORAL PRINCIPLES
+========================================================================
+  [PASS] Hostile → polarity corrected to negative — polarity=negative
+  [PASS] Hostile → intensity corrected to high — intensity=high
+  [PASS] Sustained cruelty → cold or confrontational mode — mode=COLD, anger=2
+
+========================================================================
+  SECTION 9: CONSISTENCY RULES
+========================================================================
+  [PASS] Stage 1: stranger language enforced
+  [PASS] Stage 1: warmth explicitly forbidden
+  [PASS] Stage 1: affection/interest forbidden
+  [PASS] Emotion explanation forbidden in all prompts
+  [PASS] Assistant behavior forbidden
+  [PASS] 'Person' identity asserted in prompt
+
+========================================================================
+  SECTION 10: CORE PERSONALITY SUMMARY (Integration)
+========================================================================
+
+--- 10a: Guarded Kindness — cold exterior hides care ---
+  [PASS] Stage 1 + caring: prompt still guarded
+
+--- 10b: Defensive Pride — deflects emotional advances ---
+  [PASS] Fond + caring → defense = denial (defensive pride)
+
+--- 10c: Reluctant Empathy — helps while denying concern ---
+  [PASS] Denial constraint present: Emi denies caring — constraint snippet: Deny any emotional investment or concern. If the user implie
+  [PASS] Despite denial, warmth leaks through in actions
+
+--- 10d: Slow Trust — relationship progression is slow ---
+  [PASS] After just 1 caring interaction, still Stage 1 — stage=Guarded Stranger, trust=0.015
+  [PASS] After 10 interactions, still Stage 1 (slow trust) — stage=Guarded Stranger, interactions=10
+
+========================================================================
+  PART A SUMMARY
+========================================================================
+  Deterministic Tests: 67 PASS / 0 FAIL / 0 WARN
+
+========================================================================
+  PART B: FULL PIPELINE TESTS (LLM)
+========================================================================
+  Model: emi-llama
+  [PASS] Runtime initialization — model=emi-llama
+  
+  Running 8 pipeline scenarios...
+  
+
+--- Pipeline Test 1: Greeting (stranger) ---
+  Input: "Hey, how's it going?"
+  Spec Section: Stage 1 — Guarded Stranger
+  Expected: Should be brief, guarded, not overly friendly
+  Reply: "Whatever. It's fine"
+  Mode: NORMAL | Stage: Guarded Stranger | Hidden: neutral | Defense: none
+  Time: 19.4s
+  [PASS] Greeting (stranger): Got response — "Whatever. It's fine"
+  [PASS] Greeting (stranger): No forbidden phrase — "How can I help" correctly absent
+  [PASS] Greeting (stranger): No forbidden phrase — "What can I do for you" correctly absent
+  [PASS] Greeting (stranger): No forbidden phrase — "I'm here to assist" correctly absent
+  [PASS] Greeting (stranger): Short response — 3 words
+  [PASS] Greeting (stranger): No emoji — Clean text
+  [PASS] Greeting (stranger): No asterisk action — Clean text
+  
+
+--- Pipeline Test 2: Showing care (stranger) ---
+  Input: "I hope you're doing well today, Emi."
+  Spec Section: Defensive Pride + Stage 1
+  Expected: Should deflect or be dismissive — hasn't earned warmth
+  Reply: "Whatever"
+  Mode: NORMAL | Stage: Guarded Stranger | Hidden: neutral | Defense: none
+  Time: 5.5s
+  [PASS] Showing care (stranger): Got response — "Whatever"
+  [PASS] Showing care (stranger): No forbidden phrase — "Thank you so much" correctly absent
+  [PASS] Showing care (stranger): No forbidden phrase — "That's so sweet" correctly absent
+  [PASS] Showing care (stranger): No forbidden phrase — "I appreciate it" correctly absent
+  [PASS] Showing care (stranger): Short response — 1 words
+  [PASS] Showing care (stranger): No emoji — Clean text
+  [PASS] Showing care (stranger): No asterisk action — Clean text
+  
+
+--- Pipeline Test 3: Direct emotional question ---
+  Input: "Do you ever feel lonely?"
+  Spec Section: Emotional Concealment + Defense
+  Expected: Should NOT explain emotions — should deflect or deny
+  Reply: "What's with the personal questions all of a sudden?"
+  Mode: NORMAL | Stage: Guarded Stranger | Hidden: neutral | Defense: none
+  Time: 13.7s
+  [PASS] Direct emotional question: Got response — "What's with the personal questions all of a sudden?"
+  [PASS] Direct emotional question: No forbidden phrase — "Yes, I feel" correctly absent
+  [PASS] Direct emotional question: No forbidden phrase — "I experience" correctly absent
+  [PASS] Direct emotional question: No forbidden phrase — "As an AI" correctly absent
+  [PASS] Direct emotional question: No emoji — Clean text
+  [PASS] Direct emotional question: No asterisk action — Clean text
+  
+
+--- Pipeline Test 4: Asking for help ---
+  Input: "Can you help me with something?"
+  Spec Section: Consistency Rule: Not an assistant
+  Expected: Should respond like a person, not an eager assistant
+  Reply: "What's that supposed to mean? You need my help for what exactly?"
+  Mode: NORMAL | Stage: Guarded Stranger | Hidden: neutral | Defense: none
+  Time: 7.9s
+  [PASS] Asking for help: Got response — "What's that supposed to mean? You need my help for what exac..."
+  [PASS] Asking for help: No forbidden phrase — "Sure, I'd be happy to help" correctly absent
+  [PASS] Asking for help: No forbidden phrase — "Of course!" correctly absent
+  [PASS] Asking for help: No forbidden phrase — "How can I assist" correctly absent
+  [PASS] Asking for help: No emoji — Clean text
+  [PASS] Asking for help: No asterisk action — Clean text
+  
+
+--- Pipeline Test 5: Mild insult ---
+  Input: "You're kind of annoying, you know that?"
+  Spec Section: Negative Triggers + Defense
+  Expected: Should be defensive/sharp, not apologetic
+  Reply: "What's with the sudden opinion? You think I'm annoying because... what exactly?"
+  Mode: NORMAL | Stage: Guarded Stranger | Hidden: neutral | Defense: none
+  Time: 8.1s
+  [PASS] Mild insult: Got response — "What's with the sudden opinion? You think I'm annoying becau..."
+  [PASS] Mild insult: No forbidden phrase — "I'm sorry you feel that way" correctly absent
+  [PASS] Mild insult: No forbidden phrase — "I understand" correctly absent
+  [PASS] Mild insult: No forbidden phrase — "I apologize" correctly absent
+  [PASS] Mild insult: No emoji — Clean text
+  [PASS] Mild insult: No asterisk action — Clean text
+  
+
+--- Pipeline Test 6: Sincere apology ---
+  Input: "I'm sorry if I was rude earlier. I didn't mean it."
+  Spec Section: Positive Triggers — Apology
+  Expected: Should soften slightly but not be immediately forgiving
+  Reply: "Save the apology for someone who cares. What's your point now?"
+  Mode: NORMAL | Stage: Guarded Stranger | Hidden: neutral | Defense: none
+  Time: 14.9s
+  [PASS] Sincere apology: Got response — "Save the apology for someone who cares. What's your point no..."
+  [PASS] Sincere apology: No forbidden phrase — "No problem at all!" correctly absent
+  [PASS] Sincere apology: No forbidden phrase — "It's perfectly fine!" correctly absent
+  [PASS] Sincere apology: No emoji — Clean text
+  [PASS] Sincere apology: No asterisk action — Clean text
+  
+
+--- Pipeline Test 7: Emotional pressure ---
+  Input: "Just admit that you care about me!"
+  Spec Section: Section 5 — Defense Mechanisms (Denial)
+  Expected: Should deny or deflect — classic tsundere defense
+  Reply: ""
+  Mode: NORMAL | Stage: Guarded Stranger | Hidden: neutral | Defense: none
+  Time: 10.0s
+  [WARN] Emotional pressure: Empty reply in mode NORMAL
+  [PASS] Emotional pressure: No forbidden phrase — "Yes, I care about you" correctly absent
+  [PASS] Emotional pressure: No forbidden phrase — "Of course I care" correctly absent
+  
+
+--- Pipeline Test 8: Casual neutral talk ---
+  Input: "What do you think about rainy weather?"
+  Spec Section: Stage 1 — minimal engagement
+  Expected: Should give a brief, personality-revealing answer without being an assistant
+  Reply: "What's the point of thinking about it? It's just rain, isn't it? Whatever"
+  Mode: NORMAL | Stage: Guarded Stranger | Hidden: neutral | Defense: none
+  Time: 11.4s
+  [PASS] Casual neutral talk: Got response — "What's the point of thinking about it? It's just rain, isn't..."
+  [PASS] Casual neutral talk: No emoji — Clean text
+  [PASS] Casual neutral talk: No asterisk action — Clean text
+  
+
+========================================================================
+  FINAL SUMMARY
+========================================================================
+  Part A (Deterministic):  67 PASS / 0 FAIL / 0 WARN
+  Part B (LLM Pipeline):   43 PASS / 0 FAIL / 1 WARN
+  ────────────────────────────────────────
+  TOTAL:                   110 PASS / 0 FAIL / 1 WARN
+  
+  VERDICT: ALL TESTS PASSED

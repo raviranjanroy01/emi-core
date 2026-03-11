@@ -3,3 +3,9 @@ PySide6>=6.0
 fastapi>=0.100
 pydantic>=2.0
 uvicorn>=0.23  # required for FastAPI serving
+pyyaml>=6.0  # required for config file parsing
+python-dotenv>=1.0  # for environment variable loading
+
+# NOTE: Ollama must be installed separately at system level
+# Install from: https://ollama.ai/
+# Verify with: ollama --version

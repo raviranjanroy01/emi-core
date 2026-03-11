@@ -1,0 +1,53 @@
+# Emotional Engine Configuration
+# These parameters control how emotional state evolves
+
+engine:
+  # Smoothing factor: higher = state changes more rapidly (0.0-1.0)
+  alpha: 0.3
+  
+  # Base decay rate: controls how quickly emotions return to baseline (0.0-1.0)
+  decay: 0.05
+
+# Baseline emotional state (all values 0.0-1.0)
+baseline:
+  valence: 0.5        # positivity: 0=negative, 1=positive
+  arousal: 0.3        # energy level: 0=calm, 1=excited
+  tension: 0.2        # stress: 0=relaxed, 1=tense
+  vulnerability: 0.3  # openness: 0=defended, 1=vulnerable
+  anger_level: 0.0    # accumulated anger: 0=calm, 1=furious
+
+# Anger dynamics
+anger:
+  # Number of hostile interactions required to escalate anger
+  hostile_streak_threshold: 2
+  
+  # Number of calm interactions required to decay anger
+  calm_streak_threshold: 4
+  
+  # Maximum anger level (will not exceed this)
+  max_anger: 0.95
+  
+  # Minimum anger level (will not go below this)
+  min_anger: 0.0
+  
+  # How much anger biases emotional decay
+  # Higher anger = slower decay toward baseline (slower emotional recovery)
+  anger_decay_bias: 0.5
+
+# Signal impact weights (how much each signal affects state)
+signal_weights:
+  polarity:
+    negative_impact: -0.4  # How negative polarity affects valence
+    positive_impact: 0.3   # How positive polarity affects valence
+    
+  intensity:
+    low_arousal: 0.0
+    medium_arousal: 0.15
+    high_arousal: 0.3
+    
+  relation:
+    hostile_tension: 0.4
+    hostile_vulnerability: -0.2
+    apologetic_vulnerability: 0.3
+    apologetic_tension_reduction: -0.2
+    caring_vulnerability: 0.2

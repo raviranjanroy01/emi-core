@@ -1,0 +1,78 @@
+# Response and Output Limits Configuration
+
+response_modes:
+  NORMAL:
+    max_length: 1000
+    timeout_seconds: 30
+    description: "Standard conversational response"
+    
+  SHORT:
+    max_length: 100
+    timeout_seconds: 20
+    description: "Curt, minimal response"
+    
+  COLD:
+    max_length: 50
+    timeout_seconds: 15
+    description: "Single-word or very short response"
+    
+  REFUSAL:
+    max_length: 30
+    timeout_seconds: 10
+    description: "Refuses to engage (1-2 words max)"
+    
+  SILENT:
+    max_length: 0
+    timeout_seconds: 5
+    description: "No response at all"
+
+# LLM subprocess configuration
+subprocess:
+  # Timeout for Ollama calls (seconds)
+  timeout: 30
+  
+  # Maximum retries on failure
+  max_retries: 1
+  
+  # Encoding errors handling (strict, ignore, replace)
+  encoding: "utf-8"
+  errors_handling: "replace"
+
+# Input validation
+input:
+  # Minimum input length (characters)
+  min_length: 1
+  
+  # Maximum input length (characters)
+  max_length: 5000
+  
+  # Disallowed patterns (regex)
+  forbidden_patterns: []
+
+# Output filter settings
+output_filter:
+  # Remove meta-language (e.g., "I think", "I believe")
+  remove_meta_language: true
+  
+  # Remove emojis
+  remove_emojis: true
+  
+  # Remove markdown formatting
+  remove_markdown: false
+  
+  # Remove trailing punctuation repetition (!!!, ???)
+  remove_punctuation_spam: true
+  
+  # Maximum punctuation repetitions allowed
+  max_consecutive_punctuation: 1
+
+# Diagnostics and recording
+diagnostics:
+  # Enable interaction recording
+  enable_recording: true
+  
+  # Maximum history entries to keep in memory (0 = unlimited)
+  max_history_size: 1000
+  
+  # Log level (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+  log_level: "INFO"

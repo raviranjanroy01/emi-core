@@ -1,11 +1,14 @@
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QTextEdit, QLineEdit
 )
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QPainter, QPainterPath
 
 
 class ChatWindow(QWidget):
+    # Emitted after each Emi reply so BodyWindow can update the sprite immediately
+    reply_received = Signal()
+
     def __init__(self, adapter):
         super().__init__()
 
@@ -63,6 +66,9 @@ class ChatWindow(QWidget):
         reply = self.adapter.send(text)
         if reply:
             self.output.append(f"Emi: {reply}")
+
+        # Notify BodyWindow to update sprite immediately
+        self.reply_received.emit()
 
     # -------- Rounded background --------
 

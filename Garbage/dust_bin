@@ -1,2 +1,4 @@
  uvicorn emi_web.server:app --host 192.168.1.2 --port 8000
 
+test simulation (character test)
+test_character.py
