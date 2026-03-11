@@ -10,6 +10,9 @@ def main():
     body = BodyWindow()
     body.show()
 
+    # Open visualizer alongside the avatar on startup
+    body.visualizer.show()
+
     sys.exit(app.exec())
 
 

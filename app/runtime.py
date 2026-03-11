@@ -14,6 +14,7 @@ Integrates:
 """
 
 import logging
+import os
 from typing import Dict, Any, Optional, List
 
 from core.state import EmotionalState
@@ -72,8 +73,10 @@ class EmiRuntime:
         self.hidden_emotion = HiddenEmotionTracker()
         self.defense = DefenseMechanism()
 
-        # Perception system
-        self.extractor = SignalExtractor(model_name)
+        # Perception system — uses raw base model (no personality prompt)
+        # so classification is clean: no character bleeding, no refusals
+        base_model = os.getenv("EMI_BASE_MODEL", "llama3:8b-instruct-q5_K_M")
+        self.extractor = SignalExtractor(base_model)
 
         # Response policy and dialogue
         self.response_policy = ResponsePolicy()

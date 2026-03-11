@@ -5,6 +5,7 @@ from pathlib import Path
 import logging
 
 from emi_desktop.ui.chat_window import ChatWindow
+from emi_desktop.ui.visualizer_window import VisualizerWindow
 from emi_desktop.adapter import EmiAdapter
 from emi_desktop.ui.emotion_map import map_ui_mood
 
@@ -42,8 +43,12 @@ class BodyWindow(QWidget):
         self.chat_window = ChatWindow(self.adapter)
         self.chat_window.hide()
 
-        # Update sprite immediately after every reply (no waiting for poll)
-        self.chat_window.reply_received.connect(self.poll_emotion)
+        # Visualizer window (toggled with middle-click or V key)
+        self.visualizer = VisualizerWindow()
+        self.visualizer.hide()
+
+        # Update sprite + visualizer immediately after every reply
+        self.chat_window.reply_received.connect(self._on_reply)
 
         # Avatar image
         self.label = QLabel(self)
@@ -107,10 +112,17 @@ class BodyWindow(QWidget):
         logger.debug(f"Sprite changed → {mood}")
         return True
 
-    def poll_emotion(self):
-        """Poll adapter for latest emotional state and update sprite."""
+    def _on_reply(self):
+        """Called immediately after each Emi reply — updates sprite and visualizer."""
+        snapshot = self.adapter.get_last_snapshot()
+        self.poll_emotion(snapshot)
+        self.visualizer.feed_snapshot(snapshot)
+
+    def poll_emotion(self, snapshot=None):
+        """Update sprite from snapshot (or fetch latest if none given)."""
         try:
-            snapshot = self.adapter.get_last_snapshot()
+            if snapshot is None:
+                snapshot = self.adapter.get_last_snapshot()
             mood = map_ui_mood(snapshot)
             self.update_sprite(mood)
         except Exception as e:
@@ -136,6 +148,10 @@ class BodyWindow(QWidget):
     def mousePressEvent(self, event):
         if event.button() == Qt.RightButton:
             self.close()
+            return
+
+        if event.button() == Qt.MiddleButton:
+            self.toggle_visualizer()
             return
 
         if event.button() == Qt.LeftButton:
@@ -170,7 +186,23 @@ class BodyWindow(QWidget):
             self.position_chat()
             self.chat_window.show()
 
+    def toggle_visualizer(self):
+        """Show / hide the real-time emotion visualizer."""
+        if self.visualizer.isVisible():
+            self.visualizer.hide()
+        else:
+            # Position to the left of avatar
+            geo = self.geometry()
+            self.visualizer.move(
+                max(0, geo.x() - self.visualizer.width() - 10),
+                geo.y(),
+            )
+            self.visualizer.show()
+
     def keyPressEvent(self, event):
+        if event.key() == Qt.Key_V:
+            self.toggle_visualizer()
+            return
         if event.key() == Qt.Key_Escape:
             self.close()
 
