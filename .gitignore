@@ -27,3 +27,33 @@ info/
 
 # Ollama / local model artifacts (important)
 ollama/
+
+# Garbage / scratch files
+Garbage/
+
+# Test screenshots
+test logs/
+
+# Legacy / prototype code
+vavt_test/
+visualization/
+
+# Memory data (user-specific, regenerated on first run)
+memory/data/*.json
+!memory/data/default_*.json
+
+# Large binary assets (PSD, scrcpy, etc.)
+*.psd
+scrcpy-win64-*/
+
+# AI agent context (not project source)
+AGENT.md
+
+# TTS voice reference files (large audio)
+tts/voices/*.wav
+tts/voices/*.mp3
+tts/voices/*.flac
+
+# Model cache
+.cache/
+huggingface/

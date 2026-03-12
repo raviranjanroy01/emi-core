@@ -1,76 +1,97 @@
-"""
-Desktop UI Theme Configuration
-Defines colors, fonts, and styling for the Emi Desktop interface.
-"""
+"""Desktop UI Theme Configuration — Dark theme for Emi Desktop."""
 
 from PySide6.QtGui import QColor, QFont
 
 
 class Theme:
-    """
-    Centralized theme configuration.
-    """
-    
-    # Color palette
-    PRIMARY_COLOR = QColor(80, 160, 200)        # Cool blue
-    SECONDARY_COLOR = QColor(200, 100, 100)    # Warm red
-    BACKGROUND_COLOR = QColor(240, 240, 245)   # Light gray-blue
-    TEXT_COLOR = QColor(40, 40, 40)             # Dark gray
-    ACCENT_COLOR = QColor(255, 200, 0)          # Gold
-    
-    # Emotional state colors
+    """Centralized dark-theme configuration."""
+
+    # Color palette — dark
+    PRIMARY_COLOR = QColor(80, 160, 200)
+    SECONDARY_COLOR = QColor(200, 100, 100)
+    BACKGROUND_COLOR = QColor(30, 30, 30)
+    SURFACE_COLOR = QColor(37, 37, 37)
+    INPUT_COLOR = QColor(46, 46, 46)
+    TEXT_COLOR = QColor(220, 220, 220)
+    TEXT_SECONDARY = QColor(156, 163, 175)
+    ACCENT_COLOR = QColor(255, 200, 0)
+    BORDER_COLOR = QColor(60, 60, 60)
+    USER_BUBBLE = QColor(30, 58, 95)
+    EMI_BUBBLE = QColor(58, 30, 30)
+    USER_TEXT = QColor(125, 211, 252)
+    EMI_TEXT = QColor(252, 165, 165)
+
     EMOTION_COLORS = {
-        "positive": QColor(100, 200, 100),      # Green
-        "neutral": QColor(150, 150, 150),       # Gray
-        "negative": QColor(200, 100, 100),      # Red
+        "positive": QColor(100, 200, 100),
+        "neutral": QColor(150, 150, 150),
+        "negative": QColor(200, 100, 100),
     }
-    
-    # Response mode colors
+
     MODE_COLORS = {
-        "NORMAL": QColor(100, 200, 100),        # Green
-        "SHORT": QColor(200, 180, 100),         # Yellow
-        "COLD": QColor(100, 150, 200),          # Blue
-        "REFUSAL": QColor(200, 100, 100),       # Red
-        "SILENT": QColor(100, 100, 100),        # Gray
+        "NORMAL": QColor(100, 200, 100),
+        "SHORT": QColor(200, 180, 100),
+        "COLD": QColor(100, 150, 200),
+        "REFUSAL": QColor(200, 100, 100),
+        "SILENT": QColor(100, 100, 100),
     }
-    
-    # Fonts
+
     FONT_FAMILY = "Segoe UI"
     FONT_TITLE = QFont(FONT_FAMILY, 14, QFont.Bold)
     FONT_BODY = QFont(FONT_FAMILY, 11)
     FONT_SMALL = QFont(FONT_FAMILY, 9)
-    
-    # Spacing and sizing
+    FONT_TIMESTAMP = QFont(FONT_FAMILY, 8)
+
     MARGIN = 10
     PADDING = 8
-    BORDER_RADIUS = 4
+    BORDER_RADIUS = 16
     ICON_SIZE = 24
-    ANIMATION_DURATION = 300  # milliseconds
-    
+    ANIMATION_DURATION = 300
+
     @staticmethod
     def get_stylesheet() -> str:
-        """
-        Get complete QSS stylesheet for the application.
-        
-        Returns:
-            Complete stylesheet string
-        """
         return f"""
-        QMainWindow {{
-            background-color: {Theme.BACKGROUND_COLOR.name()};
+        QWidget {{
+            color: {Theme.TEXT_COLOR.name()};
+            font-family: "{Theme.FONT_FAMILY}";
         }}
-        
         QLabel {{
             color: {Theme.TEXT_COLOR.name()};
+            background: transparent;
         }}
-        
-        QMenuBar {{
-            background-color: {Theme.BACKGROUND_COLOR.name()};
+        QLineEdit {{
+            background-color: {Theme.INPUT_COLOR.name()};
+            border: none;
+            padding: 8px;
             color: {Theme.TEXT_COLOR.name()};
+            border-radius: 8px;
         }}
-        
-        QMenuBar::item:selected {{
+        QPushButton {{
+            background-color: {Theme.INPUT_COLOR.name()};
+            color: {Theme.TEXT_COLOR.name()};
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+        }}
+        QPushButton:hover {{
             background-color: {Theme.PRIMARY_COLOR.name()};
-            color: white;
+        }}
+        QMenu {{
+            background-color: {Theme.SURFACE_COLOR.name()};
+            color: {Theme.TEXT_COLOR.name()};
+            border: 1px solid {Theme.BORDER_COLOR.name()};
+            padding: 4px;
+            border-radius: 6px;
+        }}
+        QMenu::item {{
+            padding: 6px 24px;
+            border-radius: 3px;
+        }}
+        QMenu::item:selected {{
+            background-color: {Theme.PRIMARY_COLOR.name()};
+        }}
+        QMenu::separator {{
+            height: 1px;
+            background: {Theme.BORDER_COLOR.name()};
+            margin: 4px 8px;
         }}
         """

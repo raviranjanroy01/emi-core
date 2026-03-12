@@ -2,7 +2,7 @@
 Custom PyQt6 widgets for Emi Desktop interface.
 """
 
-from PySide6.QtWidgets import QWidget, QLabel, QFrame
+from PySide6.QtWidgets import QWidget, QLabel, QFrame, QHBoxLayout
 from PySide6.QtCore import Qt, QSize
 from PySide6.QtGui import QFont, QColor
 
@@ -50,26 +50,32 @@ class MoodIndicator(QFrame):
         self.init_ui()
     
     def init_ui(self):
-        self.setFrameStyle(QFrame.Box | QFrame.Sunken)
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(6, 2, 6, 2)
+        self.setFrameStyle(QFrame.NoFrame)
         self.label = QLabel("NORMAL")
         self.label.setAlignment(Qt.AlignCenter)
-        self.label.setFont(QFont("Arial", 10, QFont.Bold))
+        self.label.setFont(QFont("Segoe UI", 8, QFont.Bold))
+        layout.addWidget(self.label)
         self.set_mode("NORMAL")
-    
+
     def set_mode(self, mode: str):
-        """
-        Set the displayed mood/mode.
-        
-        Args:
-            mode: Response mode (NORMAL, SHORT, COLD, REFUSAL, SILENT)
-        """
         self.current_mode = mode
         color = self.MOOD_COLORS.get(mode, QColor(128, 128, 128))
-        self.setStyleSheet(f"QFrame {{ background-color: {color.name()}; }}")
+        self.setStyleSheet(f"""
+            QFrame {{
+                background-color: {color.name()};
+                border-radius: 12px;
+            }}
+            QLabel {{
+                color: white;
+                background: transparent;
+            }}
+        """)
         self.label.setText(mode)
-    
+
     def sizeHint(self):
-        return QSize(100, 30)
+        return QSize(80, 24)
 
 
 class AngerMeter(QWidget):

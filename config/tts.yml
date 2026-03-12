@@ -1,0 +1,21 @@
+# TTS Configuration
+
+tts:
+  # Enable/disable TTS voice output
+  enabled: true
+
+  # Zonos model to use
+  model: "Zyphra/Zonos-v0.1-transformer"
+
+  # Device for inference (cuda or cpu)
+  device: "cuda"
+
+  # Path to reference voice audio file
+  # Place a clean WAV clip (5-10 seconds recommended) in the tts/voices/ directory
+  reference_audio: "tts/voices/sample1.wav"
+
+  # Output audio sample rate
+  sample_rate: 24000
+
+  # Fall back to CPU if CUDA is unavailable
+  fallback_to_cpu: true

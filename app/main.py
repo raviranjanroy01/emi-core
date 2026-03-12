@@ -7,6 +7,18 @@ from app.runtime import EmiRuntime
 from diagnostics.recorder import DiagnosticRecorder
 from diagnostics.visualizer import DiagnosticVisualizer
 
+# TTS — optional, graceful fallback if not installed
+try:
+    from tts import EmiSpeaker
+    speaker = EmiSpeaker()
+    if speaker.is_enabled():
+        _tts_status = "Voice output enabled"
+    else:
+        _tts_status = "Voice output disabled (TTS not available)"
+except Exception as e:
+    speaker = None
+    _tts_status = f"Voice output disabled ({e})"
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
@@ -37,6 +49,7 @@ trust = state_info.get("trust_score", 0.0)
 print("\n=== EMI Core - Interactive CLI ===")
 print(f"Model: {model_name}")
 print(f"Relationship: {rel_name} (trust: {trust:.2f})")
+print(f"TTS: {_tts_status}")
 
 user_name = runtime.memory.get_user_name()
 if user_name:
@@ -46,7 +59,8 @@ if user_name:
 else:
     print("New user — first session")
 
-print("Type messages (type 'exit' or 'quit' to finish)\n")
+print("Type messages (type 'exit' or 'quit' to finish)")
+print("Voice commands: 'voice on' / 'voice off'\n")
 
 step = 0
 while True:
@@ -57,8 +71,24 @@ while True:
         if user.lower() in ("exit", "quit"):
             print("\nSaving session...")
             runtime.shutdown()
+            if speaker:
+                speaker.shutdown()
             print("Goodbye!\n")
             break
+        
+        # Voice toggle commands
+        if user.lower() == "voice on":
+            if speaker:
+                speaker.toggle(True)
+                print("    [Voice output enabled]\n")
+            else:
+                print("    [TTS not available]\n")
+            continue
+        if user.lower() == "voice off":
+            if speaker:
+                speaker.toggle(False)
+                print("    [Voice output disabled]\n")
+            continue
         
         # Skip empty input
         if not user:
@@ -69,6 +99,9 @@ while True:
         
         if result["reply"]:
             print(f"Emi: {result['reply']}")
+            # TTS — speak the reply with emotion conditioning
+            if speaker and speaker.is_enabled():
+                speaker.speak(result["reply"], result.get("snapshot", {}))
         else:
             print("Emi: [silent]")
         
@@ -106,6 +139,8 @@ while True:
     except KeyboardInterrupt:
         print("\n\nSaving session...")
         runtime.shutdown()
+        if speaker:
+            speaker.shutdown()
         print("Interrupted. Session saved.\n")
         break
     except Exception as e:

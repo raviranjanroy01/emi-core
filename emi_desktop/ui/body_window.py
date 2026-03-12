@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QLabel, QWidget
+from PySide6.QtWidgets import QLabel, QWidget, QMenu, QApplication
 from PySide6.QtGui import QPixmap
 from PySide6.QtCore import Qt, QPoint, QTimer
 from pathlib import Path
@@ -147,7 +147,7 @@ class BodyWindow(QWidget):
 
     def mousePressEvent(self, event):
         if event.button() == Qt.RightButton:
-            self.close()
+            self._show_context_menu(event.globalPosition().toPoint())
             return
 
         if event.button() == Qt.MiddleButton:
@@ -198,6 +198,33 @@ class BodyWindow(QWidget):
                 geo.y(),
             )
             self.visualizer.show()
+
+    def _show_context_menu(self, pos):
+        """Right-click context menu."""
+        menu = QMenu(self)
+
+        if self.chat_window.isVisible():
+            chat_action = menu.addAction("Close Chat")
+        else:
+            chat_action = menu.addAction("Open Chat")
+
+        viz_action = menu.addAction("Toggle Visualizer")
+        menu.addSeparator()
+        reset_action = menu.addAction("Reset Session")
+        menu.addSeparator()
+        exit_action = menu.addAction("Exit")
+
+        action = menu.exec(pos)
+        if action is None:
+            return
+        if action == chat_action:
+            self.on_avatar_clicked()
+        elif action == viz_action:
+            self.toggle_visualizer()
+        elif action == reset_action:
+            self.adapter.reset_session()
+        elif action == exit_action:
+            QApplication.quit()
 
     def keyPressEvent(self, event):
         if event.key() == Qt.Key_V:

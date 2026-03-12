@@ -6,6 +6,18 @@ uvicorn>=0.23  # required for FastAPI serving
 pyyaml>=6.0  # required for config file parsing
 python-dotenv>=1.0  # for environment variable loading
 
+# TTS (Zonos voice synthesis)
+# NOTE: torch must be installed with CUDA support for GPU inference
+# Install via: pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu121
+torch>=2.0
+torchaudio>=2.0
+# Zonos must be installed from source (editable):
+#   git clone https://github.com/Zyphra/Zonos.git
+#   pip install -e Zonos/
+# Also requires espeak-ng system install: https://github.com/espeak-ng/espeak-ng/releases
+sounddevice>=0.4  # audio playback
+numpy>=1.24
+
 # NOTE: Ollama must be installed separately at system level
 # Install from: https://ollama.ai/
 # Verify with: ollama --version
